@@ -6,6 +6,7 @@ const Contact = require("../models/contactModel.js");
 const Portfolio = require("../models/portfolioModel.js");
 const Qualf = require("../models/qualfModel.js");
 const Message = require("../models/messageModel.js");
+const SiteContent = require("../models/siteContentModel.js");
 
 // SLIDES
 router.get("/slides", async (req, res) => {
@@ -203,6 +204,25 @@ router.get("/messages", async (req, res) => {
 router.delete("/messages/:id", async (req, res) => {
   await Message.findByIdAndDelete(req.params.id);
   res.status(200).json({ message: "Mesaj başarıyla silindi." });
+});
+
+// SITE CONTENT (texts and lists of the public home page)
+router.get("/site", async (req, res) => {
+  const doc = await SiteContent.findOne({ key: "main" });
+  res.json(doc ? doc.data : {});
+});
+
+router.put("/site", async (req, res) => {
+  try {
+    const doc = await SiteContent.findOneAndUpdate(
+      { key: "main" },
+      { key: "main", data: req.body || {} },
+      { new: true, upsert: true, setDefaultsOnInsert: true }
+    );
+    res.json(doc.data);
+  } catch (error) {
+    res.status(500).json({ message: "Site content could not be saved.", error: error.message });
+  }
 });
 
 module.exports = router;

@@ -11,11 +11,23 @@ const portfolioSchema = mongoose.Schema({
   },
   demoLink: {
     type: String,
-    required: true,
+    default: "",
+  },
+  demoLabel: {
+    az: { type: String, default: "" },
+    en: { type: String, default: "" },
+  },
+  githubLink: {
+    type: String,
+    default: "",
   },
   image: {
     type: String,
-    required: true,
+    default: "",
+  },
+  order: {
+    type: Number,
+    default: 0,
   },
   tools: [{
     type: String,
